@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ a.title }} · InsightScribe{% endblock %}
+{% block body %}
+{% include "_nav.html" %}
+<div class="container">
+  <div class="row">
+    <div>
+      <h1 class="page-title">{{ a.title }}</h1>
+      <p class="page-sub">{{ a.created_at[:19].replace('T',' ') }} · <span class="pill {{ data.sentiment.overall }}">{{ data.sentiment.overall }}</span></p>
+    </div>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">← Back</a>
+  </div>
+
+  <div class="card">
+    <h3>Sentiment & tone</h3>
+    <p style="margin:0 0 4px;color:var(--muted);">Detected tone: <strong style="color:var(--text);">{{ data.sentiment.tone }}</strong></p>
+    <div class="sent-bar">
+      <div class="pos" style="width: {{ data.sentiment.positive_pct }}%;"></div>
+      <div class="neu" style="width: {{ data.sentiment.neutral_pct }}%;"></div>
+      <div class="neg" style="width: {{ data.sentiment.negative_pct }}%;"></div>
+    </div>
+    <div class="sent-legend">
+      <span><span class="dot pos"></span>Positive {{ data.sentiment.positive_pct }}%</span>
+      <span><span class="dot neu"></span>Neutral {{ data.sentiment.neutral_pct }}%</span>
+      <span><span class="dot neg"></span>Negative {{ data.sentiment.negative_pct }}%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Executive summary</h3>
+    <p style="margin:0;">{{ data.summary }}</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Key topics</h3>
+      {% if data.key_topics %}<ul class="clean">{% for t in data.key_topics %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% else %}<p style="color:var(--muted);margin:0;">None detected.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Action items</h3>
+      {% if data.action_items %}<ul class="clean">{% for t in data.action_items %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% else %}<p style="color:var(--muted);margin:0;">None detected.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Risks & red flags</h3>
+      {% if data.risks %}<ul class="clean">{% for t in data.risks %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% else %}<p style="color:var(--muted);margin:0;">None detected.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Opportunities</h3>
+      {% if data.opportunities %}<ul class="clean">{% for t in data.opportunities %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% else %}<p style="color:var(--muted);margin:0;">None detected.</p>{% endif %}
+    </div>
+  </div>
+
+  {% if data.client_quotes %}
+  <div class="card">
+    <h3>Notable client quotes</h3>
+    {% for q in data.client_quotes %}<blockquote>“{{ q }}”</blockquote>{% endfor %}
+  </div>
+  {% endif %}
+
+  <details class="card">
+    <summary style="cursor:pointer;color:var(--muted);">View original transcript</summary>
+    <pre style="white-space:pre-wrap;margin-top:12px;color:var(--muted);font-family:inherit;font-size:14px;">{{ a.transcript }}</pre>
+  </details>
+</div>
+{% endblock %}

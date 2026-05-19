@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · InsightScribe{% endblock %}
+{% block body %}
+{% include "_nav.html" %}
+<div class="container">
+  <div class="row">
+    <div>
+      <h1 class="page-title">Client insights</h1>
+      <p class="page-sub">All transcripts analyzed for {{ session.get('company') or session.get('email') }}.</p>
+    </div>
+    <a class="btn btn-primary" style="width:auto;" href="{{ url_for('analyze') }}">+ New analysis</a>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+
+  <div class="stats">
+    <div class="stat"><div class="label">Total analyses</div><div class="value">{{ items|length }}</div></div>
+    <div class="stat positive"><div class="label">Positive</div><div class="value">{{ agg.positive }}</div></div>
+    <div class="stat neutral"><div class="label">Neutral</div><div class="value">{{ agg.neutral }}</div></div>
+    <div class="stat negative"><div class="label">Negative</div><div class="value">{{ agg.negative }}</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Recent transcripts</h3>
+    {% if items %}
+      {% for it in items %}
+        <a class="item-link" href="{{ url_for('view_analysis', aid=it.id) }}">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+            <strong>{{ it.title }}</strong>
+            <span class="pill {{ it.data.sentiment.overall }}">{{ it.data.sentiment.overall }}</span>
+          </div>
+          <div class="meta">{{ it.created_at[:19].replace('T',' ') }} · tone: {{ it.data.sentiment.tone }}</div>
+        </a>
+      {% endfor %}
+    {% else %}
+      <div class="empty">
+        No analyses yet.<br/><br/>
+        <a class="btn btn-primary" style="width:auto;display:inline-block;" href="{{ url_for('analyze') }}">Analyze your first transcript</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

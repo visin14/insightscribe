@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Sign up · InsightScribe{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  <aside class="auth-hero">
+    <div class="brand"><span class="brand-dot"></span> InsightScribe</div>
+    <div>
+      <h1 class="hero-title">Hear what your clients are really saying.</h1>
+      <p class="hero-sub">AI-powered transcript analysis purpose-built for client-services and account teams.</p>
+      <div class="hero-points">
+        <div class="hero-point"><span class="tick">✓</span><div>Spot sentiment shifts before they become churn.</div></div>
+        <div class="hero-point"><span class="tick">✓</span><div>Auto-extract action items, risks, and upsell openings.</div></div>
+        <div class="hero-point"><span class="tick">✓</span><div>One workspace per company — your data stays yours.</div></div>
+      </div>
+    </div>
+    <div class="hero-foot">Free to start. No credit card required.</div>
+  </aside>
+
+  <main class="auth-form-wrap">
+    <form class="auth-form" method="post" action="{{ url_for('signup') }}">
+      <h2>Create your account</h2>
+      <p class="sub">Start analyzing client conversations in under a minute.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      <div class="field">
+        <label>Company</label>
+        <input type="text" name="company" placeholder="Acme Inc." />
+      </div>
+      <div class="field">
+        <label>Work email</label>
+        <input type="email" name="email" required placeholder="you@company.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+      </div>
+      <button class="btn btn-primary" type="submit">Create account</button>
+      <p class="alt-link">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </form>
+  </main>
+</div>
+{% endblock %}

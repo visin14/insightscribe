@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Sign in · InsightScribe{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  <aside class="auth-hero">
+    <div class="brand"><span class="brand-dot"></span> InsightScribe</div>
+    <div>
+      <h1 class="hero-title">Turn every client transcript into clear action.</h1>
+      <p class="hero-sub">Upload call notes, meeting transcripts, or email threads — get sentiment, tone, risks, and next steps in seconds.</p>
+      <div class="hero-points">
+        <div class="hero-point"><span class="tick">✓</span><div><strong>Sentiment & tone</strong> — positive, neutral, negative with confidence breakdown.</div></div>
+        <div class="hero-point"><span class="tick">✓</span><div><strong>Action items & risks</strong> — never miss a follow-up or red flag.</div></div>
+        <div class="hero-point"><span class="tick">✓</span><div><strong>Built for client services</strong> — track health across every account.</div></div>
+      </div>
+    </div>
+    <div class="hero-foot">Trusted by client-facing teams to stay ahead of churn.</div>
+  </aside>
+
+  <main class="auth-form-wrap">
+    <form class="auth-form" method="post" action="{{ url_for('login') }}">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to your InsightScribe workspace.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% endwith %}
+      <div class="field">
+        <label>Work email</label>
+        <input type="email" name="email" required autofocus placeholder="you@company.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="••••••••" />
+      </div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="alt-link">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+    </form>
+  </main>
+</div>
+{% endblock %}

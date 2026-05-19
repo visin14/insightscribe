@@ -1,0 +1,9 @@
+<nav class="nav">
+  <div class="brand"><span class="brand-dot"></span> InsightScribe</div>
+  <div class="links">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('analyze') }}">New analysis</a>
+    <span class="user">{{ session.get('email') }}</span>
+    <a href="{{ url_for('logout') }}">Sign out</a>
+  </div>
+</nav>

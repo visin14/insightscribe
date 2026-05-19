@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}New analysis · InsightScribe{% endblock %}
+{% block body %}
+{% include "_nav.html" %}
+<div class="container">
+  <h1 class="page-title">New analysis</h1>
+  <p class="page-sub">Paste a client call, meeting, or email transcript. AI will return sentiment, tone, and insights.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+
+ <form class="card" method="post" enctype="multipart/form-data"> 
+  
+    <div class="field">
+      <label>Title</label>
+      <input type="text" name="title" value="{{ title or '' }}" placeholder="e.g. Acme Q3 review call" />
+    </div>
+    <div class="field">
+      <label>Transcript</label>
+      <textarea name="transcript" placeholder="Paste the full transcript here...">{{ transcript or '' }}</textarea>
+    </div>
+    <div class="field">
+      <label>OR Upload Transcript (.txt)</label>
+      <input type="file" name="file" accept=".txt">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+      <button class="btn btn-primary" style="width:auto;" type="submit">Analyze with AI</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
